@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bored, Lame Hyena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff2bb0;
+    --lime: #9be800;
+    --cyan: #00cfe0;
+    --purple: #a63bd6;
+    --ink: #000;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #fff;
+    display: grid;
+    place-items: center;
+    font-family: "Bangers", Impact, "Arial Black", sans-serif;
+  }
+  .stage {
+    width: min(1100px, 100%);
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 560px) 1fr;
+    grid-template-areas:
+      ".    top    ."
+      "left logo   right"
+      ".    bottom .";
+    align-items: center;
+    justify-items: center;
+    gap: 8px 24px;
+  }
+  .logo { grid-area: logo; width: 100%; height: auto; display: block; }
+  .btn:nth-of-type(1) { grid-area: top;    --c: var(--lime); }
+  .btn:nth-of-type(2) { grid-area: left;   --c: var(--pink); }
+  .btn:nth-of-type(3) { grid-area: right;  --c: var(--cyan); }
+  .btn:nth-of-type(4) { grid-area: bottom; --c: var(--purple); }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: var(--ink);
+    color: var(--c);
+    border: 4px solid var(--c);
+    border-radius: 4px;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    white-space: nowrap;
+    transform: skew(-8deg);
+    box-shadow: 6px 6px 0 var(--c);
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
+  }
+  .btn:hover, .btn:focus-visible {
+    background: var(--c);
+    color: var(--ink);
+    transform: skew(-8deg) translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--ink);
+    outline: none;
+  }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .btn:active { transform: skew(-8deg) translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+
+  @media (max-width: 760px) {
+    .stage {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "logo   logo"
+        "top    left"
+        "right  bottom";
+      gap: 18px 14px;
+    }
+    .btn { padding: 12px 14px; font-size: 1.3rem; width: 100%; text-align: center; white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <img class="logo" src="BLHlogo.png" alt="Bored, Lame Hyena (BLH) logo">
+    <a class="btn" href="catagan.html">Catagan</a>
+    <a class="btn" href="wizard-stew.html">Wizard Stew</a>
+    <a class="btn" href="gem-hunter.html">Gem Hunter</a>
+    <a class="btn" href="king-of-toledo.html">King of Toledo</a>
+  </main>
+</body>
+</html>
