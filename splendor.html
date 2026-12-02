@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Splendor — Merchant's Table</title>
+<style>
+:root{--bg:#101719;--panel:#1b2829;--panel2:#233536;--ink:#f4ecd9;--muted:#b8b6a6;--gold:#d6ad5d;--line:#52615a;--green:#3e9470;--blue:#4c83bd;--white:#d8d7ce;--black:#343b42;--red:#b94c4a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#263b37,#101719 65%);color:var(--ink);font:15px/1.45 Georgia,serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:.12em;margin:0;color:var(--gold);text-transform:uppercase}header small{color:var(--muted);letter-spacing:.12em}
+button,select{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 13px;cursor:pointer}button:hover{border-color:var(--gold);filter:brightness(1.12)}button:disabled{opacity:.35;cursor:not-allowed}
+main{max-width:1500px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}.board{min-width:0}.side{display:flex;flex-direction:column;gap:14px}
+.panel{background:#172324eF;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 8px 22px #0004}.panel h2,.section-title{font-size:16px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px}
+.setup{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.setup label{color:var(--muted)}
+.bank{display:grid;grid-template-columns:repeat(6,minmax(65px,1fr));gap:8px;margin:14px 0}
+.pile{border-radius:10px;padding:9px 5px;text-align:center;background:#233031;border:1px solid var(--line);min-height:78px}.gem{width:25px;height:25px;border-radius:50%;display:inline-grid;place-items:center;font:bold 12px Arial;color:#14201e;box-shadow:inset -3px -4px 6px #0005,0 2px 5px #0007}.g-green{background:#65b68a}.g-white{background:#eee9d7}.g-blue{background:#71a9e1}.g-black{background:#626c73;color:#fff}.g-red{background:#d96d65}.g-gold{background:#e8bd55}.pile strong{display:block;font: bold 22px Arial;margin-top:3px}.pile button{padding:3px 7px;font-size:12px;margin-top:4px}
+.level{margin:16px 0}.level-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.level-head h2{margin:0;color:var(--gold);font-size:16px;letter-spacing:.12em}.cards{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:9px}
+.dev{position:relative;min-height:142px;border-radius:10px;border:2px solid #8b8a7c;background:linear-gradient(145deg,#e9e2ce,#b9b29e);color:#1d2827;padding:9px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 8px #0005;cursor:pointer;transition:.12s}
+.dev:hover{transform:translateY(-2px);outline:2px solid var(--gold)}.dev.selected{outline:3px solid var(--gold)}
+.dev.lv2{background:linear-gradient(145deg,#d8e2d9,#94afa1)}.dev.lv3{background:linear-gradient(145deg,#d7dce8,#9aa9c4)}
+.dev .top{display:flex;justify-content:space-between;align-items:flex-start}.points{font:bold 24px Arial}.bonus{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;color:#14201e;font:bold 13px Arial;box-shadow:inset -3px -3px 5px #0004}
+.cost{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap}.cost span{font: bold 12px Arial;padding:4px 6px;border-radius:5px;background:#1c2929;color:white}.cost .g-green,.cost .g-white,.cost .g-blue,.cost .g-red{color:#101719}
+.nobles{display:flex;gap:9px;flex-wrap:wrap}.noble{background:linear-gradient(135deg,#d8c18b,#a68c5b);color:#211f18;border:2px solid #e5d1a0;border-radius:9px;padding:10px;min-width:125px;cursor:pointer}.noble strong{display:block;font: bold 22px Arial}.noble small{display:block}
+.players{display:flex;flex-direction:column;gap:10px}.player{border:1px solid var(--line);border-radius:10px;padding:11px;background:#1b2a2a}.player.active{border:2px solid var(--gold);background:#2a3833}.player h3{margin:0 0 6px;display:flex;justify-content:space-between}.score{color:var(--gold);font:bold 19px Arial}.counts{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.chip{display:inline-flex;align-items:center;gap:4px;font:12px Arial;background:#101b1b;padding:4px 6px;border-radius:12px}.mini{width:13px;height:13px;border-radius:50%;display:inline-block}.owned{display:flex;gap:4px;flex-wrap:wrap}.owned i{width:16px;height:22px;border-radius:3px;display:inline-block;border:1px solid #ffffff55}.reserved{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.reserved button{font-size:11px;padding:4px 6px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.actions button{min-height:42px}.hint{color:var(--muted);font-size:13px}.log{max-height:180px;overflow:auto;font-size:13px;color:var(--muted)}.log p{margin:5px 0;border-bottom:1px solid #ffffff12;padding-bottom:5px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.dialog{max-width:560px;width:100%;background:#1b2929;border:1px solid var(--gold);border-radius:14px;padding:20px;box-shadow:0 20px 70px #0009}.dialog h2{color:var(--gold);margin-top:0}.dialog .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0}
+footer{text-align:center;color:var(--muted);padding:15px;font-size:12px}
+@media(max-width:950px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.players-panel{grid-row:span 2}}
+@media(max-width:600px){main{padding:10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bank{grid-template-columns:repeat(3,1fr)}.side{display:flex}.dev{min-height:130px}header{padding:14px}}
+</style></head>
+<body>
+<header><div><h1>Splendor</h1><small>THE RENAISSANCE MERCHANTS' TABLE</small></div><div class="setup"><label>Players <select id="playerCount"><option>2</option><option selected>3</option><option>4</option></select></label><button id="newGame">New game</button><button id="rulesBtn">How to play</button></div></header>
+<main><section class="board">
+ <div class="panel"><div class="section-title">The token bank</div><div class="bank" id="bank"></div></div>
+ <div class="panel level"><div class="level-head"><h2>Level III · Prestige</h2><span class="hint" id="deck3"></span></div><div class="cards" id="row3"></div></div>
+ <div class="panel level"><div class="level-head"><h2>Level II · Expansion</h2><span class="hint" id="deck2"></span></div><div class="cards" id="row2"></div></div>
+ <div class="panel level"><div class="level-head"><h2>Level I · Foundations</h2><span class="hint" id="deck1"></span></div><div class="cards" id="row1"></div></div>
+ <div class="panel"><div class="section-title">Noble visitors</div><div class="nobles" id="nobles"></div></div>
+ <div class="panel"><div class="section-title">Your action</div><div class="hint" id="turnHint">Choose one action.</div><div class="actions" style="margin-top:10px"><button id="take3">Take 3 different gems</button><button id="take2">Take 2 same gems</button><button id="reserve">Reserve selected card</button><button id="buy">Purchase selected card</button></div><div style="margin-top:10px"><button id="endTurn">Finish token return / end turn</button> <button id="cancel">Cancel selection</button></div></div>
+</section>
+<aside class="side"><div class="panel players-panel"><h2>Merchants</h2><div class="players" id="players"></div></div><div class="panel"><h2>Activity</h2><div class="log" id="log"></div></div><div class="panel"><h2>Table notes</h2><p class="hint">Local pass-and-play for 2–4 players. All game state stays in this browser tab. No account or server required.</p><p class="hint">Select cards to reserve or buy. For token actions, choose the gem colors in the dialog. Purchases automatically use the fewest gold jokers needed.</p></div></aside></main>
+<footer>Single-file browser game · Pass-and-play · Inspired by the Splendor rules you supplied</footer>
+<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
+<script>
+const COLORS=['green','white','blue','black','red'],NAMES={green:'Emerald',white:'Diamond',blue:'Sapphire',black:'Onyx',red:'Ruby',gold:'Gold'};
+const GLYPHS={green:'E',white:'D',blue:'S',black:'O',red:'R',gold:'★'};
+let S,selected=null,pending=null,logs=[];
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function card(level,color,points,cost){return {id:Math.random().toString(36).slice(2),level,color,points,cost}}
+function buildDeck(level){
+ let out=[];
+ // A varied, balanced 90-card deck with the classic 40/30/20 tier counts and cost progression.
+ let counts=level===1?8:level===2?6:4;
+ for(let ci=0;ci<5;ci++)for(let k=0;k<counts;k++){
+  let cost={green:0,white:0,blue:0,black:0,red:0};
+  let base=level===1?2:level===2?3:4;
+  let total=base+(k%3)+(level===3?1:0);
+  let bonusColor=(ci+k)%5;
+  for(let j=0;j<5;j++)cost[COLORS[(ci+j)%5]]=Math.max(0,Math.floor(total/5)+(j<(total%5)?1:0));
+  cost[COLORS[bonusColor]]=Math.max(0,cost[COLORS[bonusColor]]-1);
+  let pts=level===1?(k===7?1:0):level===2?(k<2?1:k<5?2:3):(k<2?3:k<3?4:5);
+  out.push(card(level,COLORS[bonusColor],pts,cost));
+ }
+ // top up to exact tier counts (40/30/20) using deterministic cost templates
+ let target={1:40,2:30,3:20}[level];
+ while(out.length>target)out.pop();
+ while(out.length<target){let i=out.length;let c={green:0,white:0,blue:0,black:0,red:0};for(let j=0;j<5;j++)c[COLORS[j]]=level+j%2; c[COLORS[i%5]]=Math.max(0,c[COLORS[i%5]]-2);out.push(card(level,COLORS[i%5],level===1?0:level+1,c))}
+ return shuffle(out)
+}
+const NOBLE_REQ=[{green:3,white:3,blue:0,black:0,red:0},{green:0,white:3,blue:3,black:0,red:0},{green:3,white:0,blue:3,black:0,red:0},{green:0,white:0,blue:3,black:3,red:0},{green:3,white:0,blue:0,black:3,red:0},{green:0,white:3,blue:0,black:0,red:3},{green:0,white:0,blue:3,black:0,red:3},{green:0,white:3,blue:0,black:3,red:0},{green:0,white:0,blue:0,black:3,red:3},{green:3,white:0,blue:0,black:0,red:3}];
+function newGame(){
+ let n=+$('playerCount').value,remove= n===2?3:n===3?2:0;
+ S={players:Array.from({length:n},(_,i)=>({name:'Player '+(i+1),tokens:{green:0,white:0,blue:0,black:0,red:0,gold:0},bonuses:{green:0,white:0,blue:0,black:0,red:0},cards:[],reserved:[],nobles:[],score:0})),turn:0,bank:{green:7-remove,white:7-remove,blue:7-remove,black:7-remove,red:7-remove,gold:5},decks:{1:buildDeck(1),2:buildDeck(2),3:buildDeck(3)},rows:{1:[],2:[],3:[]},nobles:shuffle(NOBLE_REQ.map((r,i)=>({id:i,req:r}))).slice(0,n+1),started:0,finishAt:null,round:1};
+ for(let l=1;l<=3;l++)for(let i=0;i<4;i++)S.rows[l].push(S.decks[l].pop());
+ logs=[];selected=null;pending=null;log('A new table is ready. Player 1 begins.');render()
+}
+function cur(){return S.players[S.turn]}
+function log(t){logs.unshift(t);logs=logs.slice(0,35)}
+function icon(c){return `<span class="gem g-${c}">${GLYPHS[c]}</span>`}
+function cardHTML(c){let cost=COLORS.filter(x=>c.cost[x]>0).map(x=>`<span class="g-${x}">${c.cost[x]} ${GLYPHS[x]}</span>`).join('');return `<div class="dev lv${c.level} ${selected===c.id?'selected':''}" data-card="${c.id}"><div class="top"><span class="points">${c.points||''}</span><span class="bonus g-${c.color}">${GLYPHS[c.color]}</span></div><div class="cost">${cost||'<span>Free</span>'}</div></div>`}
+function allCards(){return [1,2,3].flatMap(l=>S.rows[l]).concat(cur().reserved)}
+function render(){
+ $('bank').innerHTML=['green','white','blue','black','red','gold'].map(c=>`<div class="pile">${icon(c)}<strong>${S.bank[c]}</strong><small>${NAMES[c]}</small></div>`).join('');
+ for(let l=1;l<=3;l++){ $('row'+l).innerHTML=S.rows[l].map(cardHTML).join('');$('deck'+l).textContent=`${S.decks[l].length} cards in deck`; }
+ $('nobles').innerHTML=S.nobles.map(n=>`<div class="noble"><strong>♔ +3</strong><small>${COLORS.filter(c=>n.req[c]).map(c=>`${n.req[c]} ${NAMES[c]}`).join(' · ')}</small></div>`).join('')||'<span class="hint">No nobles remain.</span>';
+ $('players').innerHTML=S.players.map((p,i)=>`<div class="player ${i===S.turn?'active':''}"><h3><span>${p.name}${i===S.turn?' ◀':''}</span><span class="score">${p.score} pts</span></h3><div class="counts">${['green','white','blue','black','red','gold'].map(c=>`<span class="chip"><i class="mini g-${c}"></i>${p.tokens[c]}</span>`).join('')}</div><div class="hint">Bonuses: ${COLORS.map(c=>`${GLYPHS[c]} ${p.bonuses[c]}`).join(' · ')}</div><div class="hint">Cards: ${p.cards.length} · Reserved: ${p.reserved.length}</div><div class="owned">${p.cards.map(c=>`<i class="g-${c.color}" title="${NAMES[c.color]} bonus"></i>`).join('')}</div>${p.reserved.length?`<div class="reserved">${p.reserved.map(c=>i===S.turn?`<button data-card="${c.id}">Reserved · L${c.level} · ${c.points}pt</button>`:`<span class="chip">Reserved · L${c.level}</span>`).join('')}</div>`:''}</div>`).join('');
+ $('turnHint').textContent=`${cur().name}'s turn · ${cur().score} prestige points · Select a market or reserved card, then choose an action.`;
+ $('log').innerHTML=logs.map(x=>`<p>${x}</p>`).join('');
+ $('take2').disabled=Object.values(S.bank).every(v=>v<2);$('take3').disabled=COLORS.filter(c=>S.bank[c]>0).length<3;
+ $('reserve').disabled=cur().reserved.length>=3;$('buy').disabled=!selected;
+}
+function show(html){$('dialog').innerHTML=html;$('modal').classList.add('show')}
+function close(){ $('modal').classList.remove('show')}
+function cardById(id){return allCards().find(c=>c.id===id)}
+function chooseCard(){document.querySelectorAll('[data-card]').forEach(el=>el.onclick=()=>{selected=el.dataset.card;render()})}
+function takeDialog(same){
+ let opts=COLORS.filter(c=>S.bank[c]>0);
+ show(`<h2>${same?'Take two of one color':'Take three different colors'}</h2><p class="hint">${same?'A color must have at least four tokens in the bank.':'Choose three different available colors.'}</p>${COLORS.map(c=>`<div class="row"><label>${icon(c)} ${NAMES[c]} <small>(${S.bank[c]} left)</small></label><input type="checkbox" data-gem="${c}" ${S.bank[c]===0?'disabled':''} ${same?'':' '}></div>`).join('')}<div class="row"><button id="doTake">Take tokens</button><button id="closeModal">Cancel</button></div>`);
+ $('closeModal').onclick=close;$('doTake').onclick=()=>{let picked=[...document.querySelectorAll('[data-gem]:checked')].map(x=>x.dataset.gem);if((same&&picked.length!==1)||(!same&&picked.length!==3)||picked.some(c=>same?S.bank[c]<4:S.bank[c]<1)){alert(same?'Choose one color with at least four tokens in the bank.':'Choose exactly three different available colors.');return}picked.forEach(c=>{let amount=same?2:1;S.bank[c]-=amount;cur().tokens[c]+=amount});pending='discard';log(`${cur().name} took ${same?'two '+NAMES[picked[0]]+' tokens':'three different gem tokens'}.`);close();render();discardIfNeeded()}
+}
+function discardIfNeeded(){let p=cur(),total=Object.values(p.tokens).reduce((a,b)=>a+b,0);if(total>10){let excess=total-10;show(`<h2>Return ${excess} token${excess>1?'s':''}</h2><p class="hint">You must finish with no more than 10 tokens. Choose tokens to return.</p>${Object.keys(p.tokens).map(c=>`<div class="row"><label>${icon(c)} ${NAMES[c]} · ${p.tokens[c]}</label><input type="number" min="0" max="${p.tokens[c]}" value="0" data-return="${c}"></div>`).join('')}<button id="returnNow">Return selected tokens</button>`);$('returnNow').onclick=()=>{let vals=[...document.querySelectorAll('[data-return]')].map(x=>[x.dataset.return,+x.value]);let sum=vals.reduce((a,b)=>a+b[1],0);if(sum!==excess||vals.some(([c,v])=>v>p.tokens[c]||v<0)){alert(`Return exactly ${excess} tokens.`);return}vals.forEach(([c,v])=>{p.tokens[c]-=v;S.bank[c]+=v});close();render()}}}
+function reserve(){
+ let c=cardById(selected);if(!c){alert('Select a face-up or reserved card first.');return}if(cur().reserved.length>=3){alert('You may reserve no more than three cards.');return}
+ let row=S.rows[c.level],idx=row.findIndex(x=>x.id===c.id);if(idx>=0){row.splice(idx,1);if(S.decks[c.level].length)row.push(S.decks[c.level].pop())}else{cur().reserved=cur().reserved.filter(x=>x.id!==c.id)}
+ cur().reserved.push(c);if(S.bank.gold){S.bank.gold--;cur().tokens.gold++}log(`${cur().name} reserved a level ${c.level} card${S.bank.gold>=0?' and took a gold joker':''}.`);selected=null;render();finishAction()
+}
+function buy(){
+ let c=cardById(selected);if(!c)return;let p=cur(),need={};let jokers=0;
+ COLORS.forEach(x=>{need[x]=Math.max(0,c.cost[x]-p.bonuses[x]);let short=Math.max(0,need[x]-p.tokens[x]);jokers+=short});
+ if(jokers>p.tokens.gold){alert('You cannot afford this card yet.');return}
+ COLORS.forEach(x=>{let spend=Math.min(need[x],p.tokens[x]);p.tokens[x]-=spend;S.bank[x]+=spend});p.tokens.gold-=jokers;S.bank.gold+=jokers;
+ let row=S.rows[c.level],idx=row.findIndex(x=>x.id===c.id);if(idx>=0){row.splice(idx,1);if(S.decks[c.level].length)row.push(S.decks[c.level].pop())}else p.reserved=p.reserved.filter(x=>x.id!==c.id);
+ p.cards.push(c);p.bonuses[c.color]++;p.score+=c.points;log(`${p.name} purchased a level ${c.level} ${NAMES[c.color]} development${c.points?` worth ${c.points} points`:''}.`);selected=null;render();finishAction()
+}
+function finishAction(){
+ let p=cur(),eligible=S.nobles.filter(n=>COLORS.every(c=>p.bonuses[c]>=n.req[c]));
+ if(eligible.length){let n=eligible[0];if(eligible.length>1){show(`<h2>A noble visits!</h2><p>Choose one noble. You may receive only one per turn.</p>${eligible.map(n=>`<button data-noble="${n.id}">${COLORS.filter(c=>n.req[c]).map(c=>`${n.req[c]} ${NAMES[c]}`).join(' + ')} · 3 points</button>`).join(' ')}`);document.querySelectorAll('[data-noble]').forEach(b=>b.onclick=()=>{claimNoble(+b.dataset.noble);close();endTurn()});return}else{claimNoble(eligible[0].id)}}
+ endTurn()
+}
+function claimNoble(id){let i=S.nobles.findIndex(n=>n.id===id);if(i<0)return;S.nobles.splice(i,1);cur().score+=3;cur().nobles.push(id);log(`${cur().name} welcomed a noble (+3 points).`);render()}
+function endTurn(){if(S.players.some(p=>p.score>=15)&&S.finishAt===null)S.finishAt=S.turn;S.turn=(S.turn+1)%S.players.length;if(S.turn===0)S.round++;if(S.finishAt!==null&&S.turn===S.finishAt){let sorted=[...S.players].sort((a,b)=>b.score-a.score||a.cards.length-b.cards.length);show(`<h2>Game over</h2><p><strong>${sorted[0].name} wins with ${sorted[0].score} prestige points!</strong></p>${sorted.map((p,i)=>`<p>${i+1}. ${p.name} — ${p.score} points, ${p.cards.length} development cards</p>`).join('')}<button id="again">New game</button>`);$('again').onclick=()=>{close();newGame()}}selected=null;render()}
+function rules(){show(`<h2>Quick rules</h2><ul><li>On your turn, take 3 different gems; take 2 of one color (only if at least 4 remain); reserve a card and take a gold joker; or buy one card.</li><li>You may hold at most 10 tokens and 3 reserved cards.</li><li>Development cards give permanent color discounts and sometimes prestige points.</li><li>At the end of a turn, if eligible, take one noble worth 3 points.</li><li>When someone reaches 15 points, finish the round so everyone has had the same number of turns. Highest score wins; fewest development cards breaks a tie.</li></ul><p class="hint">This version uses generated card costs and noble combinations rather than reproducing the exact printed card faces.</p><button id="closeModal">Close</button>`);$('closeModal').onclick=close}
+$('newGame').onclick=newGame;$('rulesBtn').onclick=rules;$('take3').onclick=()=>takeDialog(false);$('take2').onclick=()=>takeDialog(true);$('reserve').onclick=reserve;$('buy').onclick=buy;$('cancel').onclick=()=>{selected=null;render()};$('endTurn').onclick=()=>{if(pending==='discard'){let t=Object.values(cur().tokens).reduce((a,b)=>a+b,0);if(t>10){alert('Return tokens until you have 10 or fewer.');return}pending=null}finishAction()};$('modal').onclick=e=>{if(e.target===$('modal'))close()};
+const observer=new MutationObserver(chooseCard);observer.observe(document.body,{subtree:true,childList:true});newGame();
+</script></body></html>
