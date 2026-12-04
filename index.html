@@ -3,91 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bored, Lame Hyena</title>
+<title>Board Game Marina</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --pink: #ff2bb0;
-    --lime: #9be800;
-    --cyan: #00cfe0;
-    --purple: #a63bd6;
-    --ink: #000;
+    --navy-deep: #081a31;
+    --navy: #0e2a4d;
+    --navy-light: #17407a;
+    --brass: #c9a24b;
+    --cream: #f3ecd8;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
-    background: #fff;
+    background: radial-gradient(ellipse at center, var(--navy) 0%, var(--navy-deep) 75%);
+    background-attachment: fixed;
     display: grid;
     place-items: center;
-    font-family: "Bangers", Impact, "Arial Black", sans-serif;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   }
   .stage {
-    width: min(1100px, 100%);
+    width: min(1150px, 100%);
     padding: 24px;
     display: grid;
-    grid-template-columns: 1fr minmax(0, 560px) 1fr;
+    grid-template-columns: 1fr minmax(0, 440px) 1fr;
     grid-template-areas:
-      ".    top    ."
-      "left logo   right"
-      ".    bottom .";
+      ".   top    ."
+      "l1  logo   r1"
+      "l2  logo   r2"
+      ".   bottom .";
     align-items: center;
     justify-items: center;
-    gap: 8px 24px;
+    gap: 22px 28px;
   }
   .logo { grid-area: logo; width: 100%; height: auto; display: block; }
-  .btn:nth-of-type(1) { grid-area: top;    --c: var(--lime); }
-  .btn:nth-of-type(2) { grid-area: left;   --c: var(--pink); }
-  .btn:nth-of-type(3) { grid-area: right;  --c: var(--cyan); }
-  .btn:nth-of-type(4) { grid-area: bottom; --c: var(--purple); }
+
+  .btn:nth-of-type(1) { grid-area: top; }
+  .btn:nth-of-type(2) { grid-area: l1; }
+  .btn:nth-of-type(3) { grid-area: l2; }
+  .btn:nth-of-type(4) { grid-area: r1; }
+  .btn:nth-of-type(5) { grid-area: r2; }
+  .btn:nth-of-type(6) { grid-area: bottom; }
 
   .btn {
     display: inline-block;
-    padding: 14px 30px;
-    background: var(--ink);
-    color: var(--c);
-    border: 4px solid var(--c);
-    border-radius: 4px;
-    font-size: clamp(1.4rem, 2.6vw, 2rem);
-    letter-spacing: 0.06em;
+    padding: 14px 32px;
+    background: var(--navy-light);
+    color: var(--cream);
+    border: 2px solid var(--brass);
+    border-radius: 999px;
+    outline: 1px solid var(--brass);
+    outline-offset: 4px;
+    font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
     text-decoration: none;
     white-space: nowrap;
-    transform: skew(-8deg);
-    box-shadow: 6px 6px 0 var(--c);
-    transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
   }
   .btn:hover, .btn:focus-visible {
-    background: var(--c);
-    color: var(--ink);
-    transform: skew(-8deg) translate(3px, 3px);
-    box-shadow: 3px 3px 0 var(--ink);
-    outline: none;
+    background: var(--brass);
+    color: var(--navy-deep);
+    transform: translateY(-2px);
   }
-  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-  .btn:active { transform: skew(-8deg) translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+  .btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 5px; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 800px) {
     .stage {
       grid-template-columns: 1fr 1fr;
       grid-template-areas:
         "logo   logo"
-        "top    left"
-        "right  bottom";
-      gap: 18px 14px;
+        "top    l1"
+        "l2     r1"
+        "r2     bottom";
+      gap: 20px 14px;
     }
-    .btn { padding: 12px 14px; font-size: 1.3rem; width: 100%; text-align: center; white-space: normal; }
+    .logo { max-width: 340px; }
+    .btn { width: 100%; text-align: center; white-space: normal; padding: 12px 14px; font-size: 1.2rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; transform: none !important; } }
 </style>
 </head>
 <body>
   <main class="stage">
-    <img class="logo" src="BLHlogo.png" alt="Bored, Lame Hyena (BLH) logo">
-    <a class="btn" href="catanagan.html">Catagan</a>
-    <a class="btn" href="wizard-stew.html">Wizard Stew</a>
-    <a class="btn" href="splendor.html">Gem Hunter</a>
+    <img class="logo" src="logo-placeholder.svg" alt="Board Game Marina logo">
+    <a class="btn" href="catanagan.html">Catanagan</a>
+    <a class="btn" href="splendiferous.html">Splendiferous</a>
+    <a class="btn" href="quacks.html">Quacks</a>
     <a class="btn" href="king-of-toledo.html">King of Toledo</a>
+    <a class="btn" href="wavepuzzle.html">Wavepuzzle</a>
+    <a class="btn" href="super-adventure-man.html">Super Adventure Man</a>
   </main>
 </body>
 </html>
